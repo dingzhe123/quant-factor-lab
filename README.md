@@ -2,6 +2,8 @@
 
 基于 AI（大语言模型）驱动的量化因子研究框架，支持因子构建、验证、筛选、策略回测的全流程自动化。
 
+> **注意：** 本项目数据层基于[点宽 AT 量化教学平台](https://www.digquant.com)编写。上层因子计算、验证、策略逻辑均与平台无关；如需接入其他数据源（如 JoinQuant、RiceQuant、Tushare 等），只需重写 `adapter_at.py` 适配层，实现相同接口即可。详见下方[适配其他平台](#适配其他平台)。
+
 ## 项目结构
 
 ```
@@ -75,3 +77,25 @@ result = ais.run("选过去3个月涨得最好、波动最小的20只股票")
 | amplitude | 0.0177 | 0.0964 | - |
 | momentum_60d | 0.0157 | 0.0697 | - |
 | low_volatility | 0.0287 | 0.1283 | 低波动 |
+
+## 适配其他平台
+
+项目采用适配层模式，所有平台相关调用集中在 `adapter_at.py`：
+
+```
+上层模块 (factor_lib / strategy / ai_scheduler)
+        │
+        ▼
+  adapter_at.py  ←── 平台 API 唯一入口
+        │
+        ▼
+   atrader (AT 平台 SDK)
+```
+
+上层所有模块通过 `adapter_at` 获取行情数据，不直接依赖 `atrader`。要接入其他平台：
+
+1. 参照 `adapter_at.py` 的接口签名，新建 `adapter_xxx.py`
+2. 实现相同的数据获取函数（K 线、基本面等），返回统一格式的 DataFrame
+3. 替换上层模块中的 `import adapter_at` 即可
+
+核心适配接口：`get_price()`、`get_fundamentals()` 等，详见 `adapter_at.py` 源码。
