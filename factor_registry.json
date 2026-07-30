@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "factors": {
+    "amplitude": {
+      "factor_name": "amplitude",
+      "parquet_path": "factor_data/amplitude.parquet",
+      "registered_at": "2026-07-09 22:18:10",
+      "alpha_type": "",
+      "icir": 0.096404,
+      "ic_mean": 0.017742,
+      "ic_positive_ratio": 0.46396,
+      "score": 0.95,
+      "monotonicity": "decreasing"
+    },
+    "momentum_60d": {
+      "factor_name": "momentum_60d",
+      "parquet_path": "factor_data/momentum_60d.parquet",
+      "registered_at": "2026-07-09 22:18:15",
+      "alpha_type": "",
+      "icir": 0.069733,
+      "ic_mean": 0.015745,
+      "ic_positive_ratio": 0.46469,
+      "score": 0.9,
+      "monotonicity": "decreasing"
+    },
+"low_volatility": {
+      "factor_name": "low_volatility",
+      "parquet_path": "factor_data/low_volatility.parquet",
+      "registered_at": "2026-07-10 22:19:35",
+      "alpha_type": "低波动",
+      "icir": 0.128298,
+      "ic_mean": 0.028671,
+      "ic_positive_ratio": 0.528765,
+      "score": 0.7,
+      "monotonicity": "increasing"
+    }
+  },
+  "updated_at": "2026-07-10 22:19:35"
+}

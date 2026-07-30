@@ -1,0 +1,5 @@
+numpy>=1.24.0
+pandas>=2.0.0
+openai>=1.0.0
+python-dotenv>=1.0.0
+# atrader — AT量化平台SDK，需从平台单独安装
