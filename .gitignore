@@ -18,6 +18,9 @@ build/
 .venv/
 venv/
 
+# Generated outputs
+factor_data/
+
 # OS
 .DS_Store
 Thumbs.db
